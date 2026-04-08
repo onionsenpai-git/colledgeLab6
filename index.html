@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .dark-theme {
+            background-color: #333;
+            color: #fff;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-title">Заголовок.</h1>
+    <p id="main-paragraph">Это текст абзаца.</p>
+
+    <div id="text-block">
+        <p>Этот текст можно скрыть и показать.</p>
+    </div>
+
+    <div>
+        <button id="change-title">Изменить заголовок</button>
+        <button id="change-color">Изменить цвет абзаца</button>
+        <button id="hide-text">Скрыть текст</button>
+        <button id="show-text">Показать текст</button>
+        <button id="add-class">Добавить класс</button>
+        <button id="toggle-theme">Переключить тему</button>
+    </div>
+
+    <script>
+        const titleElement = document.getElementById('main-title');
+        document.getElementById('change-title').addEventListener('click', function() {
+            titleElement.textContent = 'Новый заголовок!';
+        });
+
+        const paragraphElement = document.getElementById('main-paragraph');
+        document.getElementById('change-color').addEventListener('click', function() {
+            paragraphElement.style.color = 'blue';
+        });
+
+        const textBlock = document.getElementById('text-block');
+        document.getElementById('hide-text').addEventListener('click', function() {
+            textBlock.style.display = 'none';
+        });
+
+        document.getElementById('show-text').addEventListener('click', function() {
+            textBlock.style.display = 'block';
+        });
+
+        document.getElementById('add-class').addEventListener('click', function() {
+            paragraphElement.classList.add('highlight');
+        });
+
+        document.getElementById('toggle-theme').addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+        });
+    </script>
+</body>
+</html>
